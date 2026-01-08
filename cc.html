@@ -22,9 +22,9 @@
         .start-btn {
             background: var(--deep-pink); color: white; border: none; padding: 15px 50px;
             border-radius: 50px; font-size: 1.1rem; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 117, 143, 0.3);
         }
 
-        /* 選擇區樣式 */
         .section-title { font-size: 1.1rem; margin: 20px 0 10px; color: var(--deep-pink); font-weight: bold; }
         .scroll-row {
             display: flex; overflow-x: auto; gap: 12px; padding: 10px 5px;
@@ -37,7 +37,6 @@
         }
         .opt-card.active { background: var(--soft-pink); border-color: var(--deep-pink); transform: translateY(-5px); }
 
-        /* 結果畫面樣式 */
         #result-screen { 
             display: none; 
             animation: fadeIn 0.8s ease-in-out; 
@@ -49,10 +48,11 @@
         }
         .analysis-box { 
             text-align: left; background: var(--soft-pink); 
-            padding: 20px; border-radius: 25px; margin-top: 20px; 
+            padding: 25px; border-radius: 25px; margin-top: 20px; 
             line-height: 1.8; font-size: 0.95rem;
         }
-        .tag { color: var(--deep-pink); font-weight: bold; }
+        .tag { color: var(--deep-pink); font-weight: bold; display: block; margin-bottom: 5px; }
+        .soul-quote { font-style: italic; color: #888; text-align: center; margin-bottom: 20px; }
 
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
     </style>
@@ -63,30 +63,30 @@
     <div id="welcome">
         <div class="title-box">⋆⸜ 🎀 𝒮𝒶𝓃𝓇𝒾𝑜 𝒬𝓊𝒾𝓏 🎀 ⸝⋆</div>
         <img src="images.PNG" class="cover-img">
-        <p>ᶻᶻᶻ 🪿 找到與妳靈魂共振的大明星... 𐙚</p>
-        <button class="start-btn" onclick="startQuiz()">開始我的診斷 𐭩</button>
+        <p>「在三麗鷗的世界，尋找另一個妳。」</p>
+        <button class="start-btn" onclick="startQuiz()">開始靈魂診斷 𐭩</button>
     </div>
 
     <div id="quiz-area" style="display:none;">
-        <p style="font-size: 0.9rem; color: #aaa;">‧₊˚ ☁️ 選擇後將無法更改喔 𐐪𐑂</p>
+        <p style="font-size: 0.9rem; color: #aaa;">‧₊˚ ☁️ 聽從直覺，選擇後即鎖定結果 𐐪𐑂</p>
         
-        <div class="section-title">‧₊˚ ♈️ 選擇妳的專屬星座</div>
+        <div class="section-title">‧₊˚ ♈️ 妳的星座能量</div>
         <div class="scroll-row" id="z-list">
-            <div class="opt-card" onclick="selectZ(this, '牡羊', '火象')">♈️ 牡羊</div>
-            <div class="opt-card" onclick="selectZ(this, '金牛', '土象')">♉️ 金牛</div>
-            <div class="opt-card" onclick="selectZ(this, '雙子', '風象')">♊️ 雙子</div>
-            <div class="opt-card" onclick="selectZ(this, '巨蟹', '水象')">♋️ 巨蟹</div>
-            <div class="opt-card" onclick="selectZ(this, '獅子', '火象')">♌️ 獅子</div>
-            <div class="opt-card" onclick="selectZ(this, '處女', '土象')">♍️ 處女</div>
-            <div class="opt-card" onclick="selectZ(this, '天秤', '風象')">♎️ 天秤</div>
-            <div class="opt-card" onclick="selectZ(this, '天蠍', '水象')">♏️ 天蠍</div>
-            <div class="opt-card" onclick="selectZ(this, '射手', '火象')">♐️ 射手</div>
-            <div class="opt-card" onclick="selectZ(this, '摩羯', '土象')">♑️ 摩羯</div>
-            <div class="opt-card" onclick="selectZ(this, '水瓶', '風象')">♒️ 水瓶</div>
-            <div class="opt-card" onclick="selectZ(this, '雙魚', '水象')">♓️ 雙魚</div>
+            <div class="opt-card" onclick="selectZ(this, '牡羊', '火')">♈️ 牡羊</div>
+            <div class="opt-card" onclick="selectZ(this, '金牛', '土')">♉️ 金牛</div>
+            <div class="opt-card" onclick="selectZ(this, '雙子', '風')">♊️ 雙子</div>
+            <div class="opt-card" onclick="selectZ(this, '巨蟹', '水')">♋️ 巨蟹</div>
+            <div class="opt-card" onclick="selectZ(this, '獅子', '火')">♌️ 獅子</div>
+            <div class="opt-card" onclick="selectZ(this, '處女', '土')">♍️ 處女</div>
+            <div class="opt-card" onclick="selectZ(this, '天秤', '風')">♎️ 天秤</div>
+            <div class="opt-card" onclick="selectZ(this, '天蠍', '水')">♏️ 天蠍</div>
+            <div class="opt-card" onclick="selectZ(this, '射手', '火')">♐️ 射手</div>
+            <div class="opt-card" onclick="selectZ(this, '摩羯', '土')">♑️ 摩羯</div>
+            <div class="opt-card" onclick="selectZ(this, '水瓶', '風')">♒️ 水瓶</div>
+            <div class="opt-card" onclick="selectZ(this, '雙魚', '水')">♓️ 雙魚</div>
         </div>
 
-        <div class="section-title">‧₊˚ 🎀 選擇感應的角色</div>
+        <div class="section-title">‧₊˚ 🎀 靈魂共鳴角色</div>
         <div class="scroll-row" id="c-list">
             <div class="opt-card" onclick="selectC(this, 'Hello Kitty')">Hello Kitty</div>
             <div class="opt-card" onclick="selectC(this, '布丁狗')">布丁狗</div>
@@ -96,23 +96,23 @@
             <div class="opt-card" onclick="selectC(this, '雙星仙子')">雙星仙子</div>
         </div>
 
-        <button class="start-btn" style="margin-top: 30px;" onclick="generateResult()">生成我的靈魂五角星 ✩₊˚</button>
+        <button class="start-btn" style="margin-top: 30px;" onclick="generateResult()">查看靈魂報告 ✩₊˚</button>
     </div>
 
     <div id="result-screen">
+        <div class="soul-quote" id="res-quote"></div>
         <div style="font-size: 1.4rem; font-weight: bold; color: var(--deep-pink);" id="res-title"></div>
-        <p style="font-size: 0.8rem; color: #999;">˗ˏˋ 🔮 診斷報告已鎖定 ˎˊ˗</p>
         
         <canvas id="myRadar" style="margin: 20px 0;"></canvas>
 
         <div class="analysis-box">
-            <div><span class="tag">✦ 星座語錄：</span><span id="z-comment"></span></div>
-            <div style="margin-top: 10px;"><span class="tag">✦ 角色印象：</span><span id="c-comment"></span></div>
-            <hr style="border: 0.5px dashed #FFB6C1; margin: 15px 0;">
-            <div><span class="tag">✦ 組合評語：</span><span id="combo-comment"></span></div>
+            <div><span class="tag">✧ 內在核心 (Inner Soul)</span><span id="z-comment"></span></div>
+            <div style="margin-top: 15px;"><span class="tag">✧ 靈魂投影 (Mirror Identity)</span><span id="c-comment"></span></div>
+            <hr style="border: 0.5px dashed #FFB6C1; margin: 20px 0;">
+            <div><span class="tag">✧ 總結：妳們的契合頻率</span><span id="combo-comment"></span></div>
         </div>
         
-        <button class="start-btn" style="margin-top: 25px; background: #eee; color: #999;" onclick="location.reload()">重新測驗 𖦹</button>
+        <button class="start-btn" style="margin-top: 25px; background: #eee; color: #999;" onclick="location.reload()">再測一次 𖦹</button>
     </div>
 </div>
 
@@ -139,50 +139,54 @@
     }
 
     function generateResult() {
-        if (!selZ || !selC) return alert("妳還沒選好喔 (⸝⸝o̴̶̷᷄ ·̭ o̴̶̷̥᷅⸝⸝)");
+        if (!selZ || !selC) return alert("請先選擇妳的能量組合 (⸝⸝o̴̶̷᷄ ·̭ o̴̶̷̥᷅⸝⸝)");
 
-        // 隱藏選擇區，顯示結果區
         document.getElementById('quiz-area').style.display = 'none';
         document.getElementById('result-screen').style.display = 'block';
+        document.getElementById('res-title').innerText = `${selZ}座 × ${selC}`;
 
-        // 設定標題與評語
-        document.getElementById('res-title').innerText = `✨ ${selZ}座 × ${selC} ✨`;
-        
         const zTexts = {
-            '火象': '妳擁有像火一樣的熱情與行動力，總是人群中的發光體！ (ง🔥◡🔥)ง',
-            '土象': '踏實與優雅並存的妳，給人滿滿的安全感與穩定力 🌿',
-            '風象': '妳的靈魂自由且聰明，總能帶給身邊的人新鮮的靈感 ☁️',
-            '水象': '妳擁有最細膩的情感，能溫柔地包容世界的一切 (⸝⸝ᵕᴗᵕ⸝⸝)'
+            '火': '「勇敢是妳的本能，妳從不畏懼燃燒自己去照亮別人。」妳擁有強大的生命力，在人群中總能帶領大家前行，但別忘了，偶爾熄滅火焰安靜休息，也是一種力量。',
+            '土': '「妳是這喧囂世界裡，最讓人安心的一抹平靜。」外表穩重的妳，內心藏著極細膩的溫柔，妳不習慣大聲張揚，卻用實際的行動支撐著在乎的人。',
+            '風': '「妳是無法被捕捉的風，靈魂裡刻著自由的形狀。」妳熱愛交流、渴望新知，能在不同頻率間切換自如，這份灑脫讓妳擁有看透事物本質的智慧。',
+            '水': '「妳的靈魂深處是一片海，承載著世間最柔軟的情緒。」妳能輕易感知別人的脆弱，並用溫柔將其包裹。這份共感力是天賦，也是妳最美的地方。'
         };
 
         const cTexts = {
-            'Hello Kitty': '像 Kitty 一樣優秀且精緻，生活充滿了閃閃發光的儀式感 🎀',
-            '布丁狗': '軟綿綿的慵懶魅力，妳就像布丁一樣讓人感到超級療癒 🍮',
-            '大耳狗': '純淨無暇的代表，妳的溫柔足以融化所有的不快樂 ☁️',
-            '美樂蒂': '天真爛漫的小仙女，保持著最純粹的赤子之心 🌷',
-            '酷洛米': '率性又叛逆，但內心卻比誰都還要真誠可愛！ 😈',
-            '雙星仙子': '自帶夢幻與神秘感，妳的世界是一場無止盡的流星雨 ⭐️'
+            'Hello Kitty': '就像 Kitty，妳代表著「無限可能」。妳努力追求精緻，並深信世界的美好。妳的內在有一股堅定的力量，支持著妳成為任何妳想成為的樣子。',
+            '布丁狗': '與布丁狗共鳴的妳，深知「慢下來」的藝術。在快節奏的生活中，妳總能找到讓自己舒服的角落，這種不疾不徐的鬆弛感，是妳獨有的治癒力。',
+            '大耳狗': '像大耳狗一樣，妳擁有純粹的守護者心靈。雖然外表看起來輕盈柔軟，但當需要保護重要的人時，妳比誰都還要勇敢。',
+            '美樂蒂': '美樂蒂代表了妳內心的天真與直覺。妳不喜歡複雜的算計，相信善良能解決一切問題。這份透明的純粹，讓妳身邊總是圍繞著溫暖的人。',
+            '酷洛米': '酷洛米是妳那「勇敢做自己」的寫照。妳不屑於外界的標籤，勇於展現自己的反差萌——帥氣與嬌羞並存，這種真實讓妳極具吸引力。',
+            '雙星仙子': '像 Kiki & Lala，妳的靈魂帶著一絲超脫現實的夢幻感。妳總能觀察到細微的浪漫，將平庸的生活點綴成閃爍的繁星。'
         };
 
-        const combos = [
-            `這是一個充滿奇蹟的組合！${selZ}的特質與${selC}的性格產生了超強磁場 ⚡️`,
-            `命中註定的相遇！妳們的靈魂在這一刻完全重疊了 (๑˃̵ᴗ˂̵)و`,
-            `這組合太精緻了！妳與${selC}將共同編織最美的回憶 ⋆⸜🫧⸝⋆`
+        const comboDict = {
+            '火': `當熱情的${selZ}遇見${selC}，這是一場溫暖的革命。妳學會了在衝刺時也帶著溫柔，讓妳的每個目標都充滿了儀式感。`,
+            '土': `穩定的${selZ}與${selC}的相遇，是世界上最可靠的溫柔。妳們建立了一個無人能破壞的安心小天地，穩定且燦爛。`,
+            '風': `自由的${selZ}與${selC}交織，誕生了最具靈性的創意。妳不再只是漂浮，而是找到了一個能讓妳安心降落的夢想港灣。`,
+            '水': `感性的${selZ}與${selC}深情相擁，靈魂的契合度達到了巔峰。妳不需要言語，因為妳們的頻率本就相同，是彼此最深的慰藉。`
+        };
+
+        const quotes = [
+            "「每個靈魂，都有它最美的歸宿。」",
+            "「妳所有的溫柔，都不該被辜負。」",
+            "「去愛、去瘋、去成為那個閃閃發光的自己。」",
+            "「不必成為別人的光，妳本身就是宇宙。」"
         ];
 
+        document.getElementById('res-quote').innerText = quotes[Math.floor(Math.random()*quotes.length)];
         document.getElementById('z-comment').innerText = zTexts[selZType];
         document.getElementById('c-comment').innerText = cTexts[selC];
-        document.getElementById('combo-comment').innerText = combos[Math.floor(Math.random() * combos.length)];
+        document.getElementById('combo-comment').innerText = comboDict[selZType];
 
-        // 繪製五角星圖
-        const scores = Array.from({length: 5}, () => Math.floor(Math.random() * 20) + 80);
         const ctx = document.getElementById('myRadar').getContext('2d');
         myRadar = new Chart(ctx, {
             type: 'radar',
             data: {
-                labels: ['魅力值', '契合度', '幸運', '浪漫', '活力'],
+                labels: ['靈魂能量', '情緒共感', '內在韌性', '生活儀式', '精神契合'],
                 datasets: [{
-                    data: scores,
+                    data: Array.from({length: 5}, () => Math.floor(Math.random() * 15) + 85),
                     backgroundColor: 'rgba(255, 117, 143, 0.2)',
                     borderColor: '#FF758F',
                     pointBackgroundColor: '#FF758F',
@@ -194,6 +198,7 @@
                 plugins: { legend: { display: false } }
             }
         });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 </script>
 </body>
